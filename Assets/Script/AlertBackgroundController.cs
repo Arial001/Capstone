@@ -4,7 +4,10 @@ public class AlertBackgroundController : MonoBehaviour
 {
     public GameObject normalBackground; // background biru
     public GameObject alertBackground;  // background merah
+    public GameObject endingBackground; // background ending (semua item terkumpul)
+
     public int collectedNeededForAlert = 4;
+    public int collectedNeededForEnding = 7;
 
     void Start()
     {
@@ -15,8 +18,13 @@ public class AlertBackgroundController : MonoBehaviour
     {
         if (GameManager.Instance == null) return;
 
-        bool alert = GameManager.Instance.ClaimedCount() >= collectedNeededForAlert;
-        if (normalBackground != null) normalBackground.SetActive(!alert);
-        if (alertBackground != null) alertBackground.SetActive(alert);
+        int claimed = GameManager.Instance.ClaimedCount();
+        bool isEnding = claimed >= collectedNeededForEnding;
+        bool isAlert = !isEnding && claimed >= collectedNeededForAlert;
+        bool isNormal = !isEnding && !isAlert;
+
+        if (normalBackground != null) normalBackground.SetActive(isNormal);
+        if (alertBackground != null) alertBackground.SetActive(isAlert);
+        if (endingBackground != null) endingBackground.SetActive(isEnding);
     }
 }

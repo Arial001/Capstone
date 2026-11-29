@@ -1,13 +1,23 @@
 using UnityEngine;
+using TMPro;
 
 public class ObjectiveMapDisplay : MonoBehaviour
 {
+    [Header("Objective Squares")]
     public GameObject[] uncollectedMarkers; // 7 kotak kuning
     public GameObject[] collectedMarkers;   // 7 kotak jingga, urutan sama dengan kuning
 
+    [Header("Backgrounds")]
     public GameObject normalBackground;     // background biru
     public GameObject alertBackground;      // background merah
+    public GameObject endingBackground;     // background ending
     public int collectedNeededForAlert = 4;
+    [Tooltip("Jika <= 0, otomatis memakai jumlah total Uncollected Markers (misal 7)")]
+    public int collectedNeededForEnding = 7;
+
+    [Header("Counter UI")]
+    public TMP_Text objectiveCounterText;   // opsional: drag TMP_Text ke sini (misal "Items: 0/7")
+    public string counterPrefix = "Items: ";
 
     void Start()
     {
@@ -25,9 +35,10 @@ public class ObjectiveMapDisplay : MonoBehaviour
         Refresh();
     }
 
-    void Refresh()
+    public void Refresh()
     {
         var gm = GameManager.Instance;
+        if (gm == null) return;
 
         for (int i = 0; i < uncollectedMarkers.Length; i++)
         {
@@ -37,13 +48,26 @@ public class ObjectiveMapDisplay : MonoBehaviour
                 collectedMarkers[i].SetActive(claimed);
         }
 
-        bool alert = gm.ClaimedCount() >= collectedNeededForAlert;
-        if (normalBackground != null) normalBackground.SetActive(!alert);
-        if (alertBackground != null) alertBackground.SetActive(alert);
+        int claimedCount = gm.ClaimedCount();
+        int totalCount = uncollectedMarkers.Length;
+
+        if (objectiveCounterText != null)
+            objectiveCounterText.text = $"{counterPrefix}{claimedCount}/{totalCount}";
+
+        int endingThreshold = collectedNeededForEnding > 0 ? collectedNeededForEnding : totalCount;
+        bool isEnding = totalCount > 0 && claimedCount >= endingThreshold;
+        bool isAlert = !isEnding && claimedCount >= collectedNeededForAlert;
+        bool isNormal = !isEnding && !isAlert;
+
+        if (normalBackground != null) normalBackground.SetActive(isNormal);
+        if (alertBackground != null) alertBackground.SetActive(isAlert);
+        if (endingBackground != null) endingBackground.SetActive(isEnding);
     }
 
     Rect GetWorldRect(GameObject go)
     {
+        if (go == null) return new Rect();
+
         Bounds b;
         var r = go.GetComponent<Renderer>();
         var c = go.GetComponent<Collider2D>();

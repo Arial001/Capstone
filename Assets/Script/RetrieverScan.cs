@@ -10,6 +10,8 @@ public class RetrieverScan : MonoBehaviour
 
     [Header("UI Feedback")]
     public TMP_Text resultText;
+    public TMP_Text counterText; // opsional: tampilkan jumlah item di scene Retriever (misal "Items: 1/7")
+    public string counterPrefix = "Items: ";
     public string scanningMessage = "Scanning...";
     public string collectedMessage = "Objective collected";
     public string alreadyClaimedMessage = "Objective already collected";
@@ -31,9 +33,18 @@ public class RetrieverScan : MonoBehaviour
             var sr = GetComponent<SpriteRenderer>();
             if (sr != null) sr.enabled = false;
         }
+
+        UpdateCounterDisplay();
     }
 
+    // Untuk klik lewat Collider2D (world space)
     void OnMouseDown()
+    {
+        StartScan();
+    }
+
+    // Untuk klik lewat UI Button -> OnClick()
+    public void StartScan()
     {
         if (isScanning) return;
         StartCoroutine(ScanRoutine());
@@ -69,6 +80,7 @@ public class RetrieverScan : MonoBehaviour
             case GameManager.ClaimResult.Success:
                 if (resultText != null) resultText.text = collectedMessage;
                 if (backgroundController != null) backgroundController.RefreshBackground();
+                UpdateCounterDisplay();
                 break;
 
             case GameManager.ClaimResult.AlreadyClaimed:
@@ -82,5 +94,13 @@ public class RetrieverScan : MonoBehaviour
         }
 
         isScanning = false;
+    }
+
+    void UpdateCounterDisplay()
+    {
+        if (counterText == null || GameManager.Instance == null) return;
+        int claimed = GameManager.Instance.ClaimedCount();
+        int total = GameManager.Instance.objectives.Count;
+        counterText.text = $"{counterPrefix}{claimed}/{total}";
     }
 }
