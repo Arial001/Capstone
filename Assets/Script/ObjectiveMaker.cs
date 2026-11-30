@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class ObjectiveMarker : MonoBehaviour
 {
-    public string objectiveId;
+    public int objectiveId;
     public GameObject redMarker;
     public GameObject greenMarker;
 

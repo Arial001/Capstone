@@ -3,12 +3,12 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
-    public string gameSceneName = "MainControl";
+    public string TutorialSceneName = "Tutorial";
 
     public void PlayGame()
     {
-        Debug.Log("Loading scene: " + gameSceneName);
-        SceneManager.LoadScene(gameSceneName);
+        Debug.Log("Loading scene: " + TutorialSceneName);
+        SceneManager.LoadScene(TutorialSceneName);
     }
 
     public void ExitApp()

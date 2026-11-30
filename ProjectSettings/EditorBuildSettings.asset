@@ -6,8 +6,20 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: 8886c1d2837331f4aa78e5c175678150
+  - enabled: 1
+    path: Assets/Scenes/Tutorial.unity
+    guid: ba2bcb9a6f1648045a8e7116e25afe6c
+  - enabled: 1
+    path: Assets/Scenes/Tutorial 2.unity
+    guid: 238a1e8e401bbd74abcd835af15e4ae8
+  - enabled: 1
+    path: Assets/Scenes/Tutorial 3.unity
+    guid: 1c69304d903572141ad8356bd6596310
+  - enabled: 1
     path: Assets/Scenes/MainControl.unity
-    guid: 2cda990e2423bbf4892e6590ba056729
+    guid: 6e95211d3c793514eb8540aa6bae92e4
   - enabled: 1
     path: Assets/Scenes/Retriever.unity
     guid: d5a8bf50486cb3547b9d0629f9f87f84
@@ -16,6 +28,6 @@ EditorBuildSettings:
     guid: 6923ff54523735d4ca4e9036f1549d6a
   - enabled: 1
     path: Assets/Scenes/Hall_2.unity
-    guid: 90c6b0e90678ab444a4d4284974eabb4
+    guid: df8840fb972750346b357009d6a6abe7
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
