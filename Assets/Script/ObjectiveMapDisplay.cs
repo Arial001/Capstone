@@ -15,9 +15,10 @@ public class ObjectiveMapDisplay : MonoBehaviour
     [Tooltip("Jika <= 0, otomatis memakai jumlah total Uncollected Markers (misal 7)")]
     public int collectedNeededForEnding = 7;
 
-    [Header("Counter UI")]
-    public TMP_Text objectiveCounterText;   // opsional: drag TMP_Text ke sini (misal "Items: 0/7")
+    [Header("Counter & Return Objective UI")]
+    public TMP_Text objectiveCounterText;
     public string counterPrefix = "Items: ";
+    public string returnToStartMessage = "All items collected! Return to start (0, 0)";
 
     void Start()
     {
@@ -51,13 +52,17 @@ public class ObjectiveMapDisplay : MonoBehaviour
         int claimedCount = gm.ClaimedCount();
         int totalCount = uncollectedMarkers.Length;
 
-        if (objectiveCounterText != null)
-            objectiveCounterText.text = $"{counterPrefix}{claimedCount}/{totalCount}";
-
         int endingThreshold = collectedNeededForEnding > 0 ? collectedNeededForEnding : totalCount;
         bool isEnding = totalCount > 0 && claimedCount >= endingThreshold;
         bool isAlert = !isEnding && claimedCount >= collectedNeededForAlert;
         bool isNormal = !isEnding && !isAlert;
+
+        if (objectiveCounterText != null)
+        {
+            objectiveCounterText.text = isEnding
+                ? returnToStartMessage
+                : $"{counterPrefix}{claimedCount}/{totalCount}";
+        }
 
         if (normalBackground != null) normalBackground.SetActive(isNormal);
         if (alertBackground != null) alertBackground.SetActive(isAlert);

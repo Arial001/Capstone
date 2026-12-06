@@ -7,6 +7,9 @@ public class SceneChanger : MonoBehaviour, IPointerEnterHandler
 {
     public string sceneName;
     public bool changeOnHover = false;
+    public float hoverCooldown = 0.5f;
+
+    private static float lastHoverTime = -999f;
 
     public void ChangeScene()
     {
@@ -21,10 +24,15 @@ public class SceneChanger : MonoBehaviour, IPointerEnterHandler
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (changeOnHover)
+        if (!changeOnHover) return;
+
+        if (Time.unscaledTime - lastHoverTime < hoverCooldown)
         {
-            Debug.Log("Mouse hovered over: " + gameObject.name);
-            ChangeScene();
+            return;
         }
+
+        lastHoverTime = Time.unscaledTime;
+        Debug.Log("Mouse hovered over: " + gameObject.name);
+        ChangeScene();
     }
 }
